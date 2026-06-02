@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chethna Pabbu – Agile Project Manager & Scrum Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cp: #185FA5;
+    --cp-light: #E6F1FB;
+    --cp-mid: #378ADD;
+    --cp-dark: #0C447C;
+    --cp-darkest: #042C53;
+    --ct-light: #E1F5EE;
+    --ct-dark: #085041;
+    --bg1: #ffffff;
+    --bg2: #f7f6f3;
+    --text1: #1a1a18;
+    --text2: #5f5e5a;
+    --border: rgba(26,26,24,0.12);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg1: #1e1e1c;
+      --bg2: #252523;
+      --text1: #f0ede6;
+      --text2: #a09f98;
+      --border: rgba(240,237,230,0.12);
+      --cp-light: #042C53;
+      --cp-dark: #85B7EB;
+      --cp-darkest: #B5D4F4;
+      --ct-light: #04342C;
+      --ct-dark: #9FE1CB;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg2);
+    color: var(--text1);
+    min-height: 100vh;
+  }
+
+  .port {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .avatar {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: var(--cp-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--cp-dark);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--text1); margin-bottom: 0.4rem;
+  }
+  .hero .title {
+    font-size: 13px; color: var(--text2);
+    margin-bottom: 1.1rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .tagline {
+    font-size: 15.5px; color: var(--text2);
+    max-width: 520px; margin: 0 auto 1.75rem;
+    line-height: 1.7;
+  }
+  .contact-row {
+    display: flex; flex-wrap: wrap;
+    gap: 8px; justify-content: center;
+  }
+  .contact-pill {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--cp-dark);
+    background: var(--cp-light);
+    border-radius: 20px; padding: 6px 14px;
+    text-decoration: none;
+  }
+  .contact-pill:hover { opacity: 0.85; }
+  .contact-pill i { font-size: 15px; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 2.25rem; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text2);
+    font-weight: 500; margin-bottom: 1.1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1;
+    height: 0.5px; background: var(--border);
+  }
+
+  /* METRICS */
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-bottom: 1.5rem;
+  }
+  .metric-card {
+    background: var(--bg1);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem; text-align: center;
+  }
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--cp-dark);
+  }
+  .metric-label {
+    font-size: 12px; color: var(--text2);
+    margin-top: 4px; line-height: 1.5;
+  }
+
+  /* SUMMARY */
+  .summary-box {
+    background: var(--bg1);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem; font-size: 15px;
+    line-height: 1.8; color: var(--text1);
+  }
+  .summary-box strong { font-weight: 500; color: var(--cp-dark); }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--bg1);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem; margin-bottom: 14px;
+  }
+  .exp-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 0.4rem;
+  }
+  .exp-role { font-size: 16px; font-weight: 500; color: var(--text1); }
+  .exp-tenure { font-size: 12px; color: var(--text2); white-space: nowrap; margin-left: 10px; }
+  .exp-company { font-size: 13.5px; color: var(--cp-dark); margin-bottom: 1rem; font-weight: 500; }
+  .exp-company i { font-size: 13px; margin-right: 4px; vertical-align: -1px; }
+  .exp-highlights { list-style: none; padding: 0; }
+  .exp-highlights li {
+    font-size: 14px; color: var(--text2);
+    line-height: 1.65; padding: 4px 0 4px 20px;
+    position: relative;
+  }
+  .exp-highlights li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--cp-mid); font-size: 12px; top: 5px;
+  }
+  .exp-impact {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .impact-badge {
+    background: var(--ct-light); color: var(--ct-dark);
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .skill-group {
+    background: var(--bg1); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+  }
+  .skill-group-title {
+    font-size: 11px; font-weight: 500; color: var(--text2);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-size: 12.5px; color: var(--text1);
+    background: var(--bg2); border-radius: 6px;
+    padding: 4px 10px; border: 0.5px solid var(--border);
+  }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cert-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg1); border: 0.5px solid var(--border);
+    border-radius: var(--radius-md); padding: 0.875rem 1rem;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--cp-light); display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .cert-icon i { font-size: 18px; color: var(--cp-dark); }
+  .cert-name { font-size: 13.5px; font-weight: 500; color: var(--text1); line-height: 1.4; }
+
+  /* EDUCATION */
+  .edu-wrap {
+    background: var(--bg1); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1rem 1.5rem;
+  }
+  .edu-item {
+    display: flex; gap: 14px;
+    padding: 0.875rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--cp-dark); margin-top: 5px; flex-shrink: 0;
+  }
+  .edu-degree { font-size: 14.5px; font-weight: 500; color: var(--text1); }
+  .edu-school { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .edu-year { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* CTA */
+  .cta {
+    background: var(--cp-light); border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem; text-align: center;
+    border: 0.5px solid rgba(24,95,165,0.25);
+    margin-top: 0.5rem;
+  }
+  .cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--cp-darkest); margin-bottom: 0.5rem;
+  }
+  .cta p { font-size: 14px; color: var(--cp-dark); margin-bottom: 1.25rem; line-height: 1.6; }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--cp-dark); color: #fff;
+    font-size: 14px; font-weight: 500;
+    padding: 11px 24px; border-radius: 8px;
+    text-decoration: none;
+  }
+  .cta-btn:hover { background: var(--cp-darkest); }
+  .cta-btn i { font-size: 16px; }
+
+  @media (max-width: 560px) {
+    .metrics-row { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<main class="port">
+
+  <header class="hero">
+    <div class="avatar">CP</div>
+    <h1>Chethna Pabbu</h1>
+    <p class="title">Agile Project Manager · Scrum Master · CSM · CSPO · PMP</p>
+    <p class="tagline">Enterprise delivery leader driving SAFe Agile across data, digital, and analytics platforms — with a track record of clean go-lives and measurable team performance gains.</p>
+    <div class="contact-row">
+      <a class="contact-pill" href="mailto:chethna.p@gmail.com"><i class="ti ti-mail"></i>chethna.p@gmail.com</a>
+      <a class="contact-pill" href="tel:6478675124"><i class="ti ti-phone"></i>647-867-5124</a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/chethnapabbu-059570100" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+      <span class="contact-pill"><i class="ti ti-map-pin"></i>Mississauga, ON</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-label">Impact snapshot</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-num">20+</div>
+        <div class="metric-label">Stakeholders coordinated for LMAX 3.0 launch</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">~20%</div>
+        <div class="metric-label">Cycle time reduction at OLG via Kanban tuning</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">4</div>
+        <div class="metric-label">Concurrent Agile teams coached at Suntek</div>
+      </div>
+    </div>
+    <div class="summary-box">
+      Over <strong>6+ years</strong> leading Agile delivery across regulated, enterprise environments. Currently at <strong>OLG</strong>, running SAFe-influenced delivery across data, digital, and analytics platforms — including Canada's first <strong>LMAX 3.0 launch</strong> with zero critical defects. Skilled in PI Planning, Scrum of Scrums, ART Sync, and embedding AI tooling into delivery workflows.
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Experience</div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Agile Project Manager & Scrum Master</div>
+        <div class="exp-tenure">Mar 2023 – Present</div>
+      </div>
+      <p class="exp-company"><i class="ti ti-building"></i>OLG · Ontario, Canada</p>
+      <ul class="exp-highlights">
+        <li>Led Canada's first LMAX 3.0 launch — mandated overhaul of digital lottery and downstream data/reporting stack — clean go-live, zero critical defects.</li>
+        <li>Coordinated delivery across Digital, Cybersecurity, Enterprise IT, Performance Testing, Retail, and a third-party vendor (20+ stakeholders).</li>
+        <li>Partnered with RTE on PI Planning and cross-team release sequencing; ran full suite of SAFe ceremonies including ART Sync and Scrum of Scrums.</li>
+        <li>Coordinated Snowflake, AWS, and Azure ingestion pipelines; Power BI and Tableau reporting workstreams.</li>
+        <li>Built velocity, throughput, and sprint-variance dashboards in Jira and Power BI for leadership delivery visibility.</li>
+        <li>Embedded AI tools (ChatGPT, Microsoft Copilot, Jira AI, Miro AI) into the delivery lifecycle for sprint reporting, backlog risk surfacing, and retro synthesis.</li>
+      </ul>
+      <div class="exp-impact">
+        <span class="impact-badge">↓ 20% cycle time</span>
+        <span class="impact-badge">Zero critical defects</span>
+        <span class="impact-badge">SAFe · PI Planning</span>
+        <span class="impact-badge">AI-augmented delivery</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Project Manager / Scrum Master</div>
+        <div class="exp-tenure">Jun 2018 – Mar 2022</div>
+      </div>
+      <p class="exp-company"><i class="ti ti-building"></i>Suntek Energy Systems · India</p>
+      <ul class="exp-highlights">
+        <li>Introduced Agile (Scrum + Kanban) across 4 concurrent delivery teams entirely new to the framework.</li>
+        <li>Cut cycle time 15% within 8 weeks of standing up Agile; improved throughput and sprint discipline across all teams.</li>
+        <li>Built velocity and throughput reporting in Jira and Confluence — later became the foundation for multi-team coordination work.</li>
+        <li>Partnered with Product Owners on backlog refinement, dependency mapping, risk mitigation, and client approvals.</li>
+      </ul>
+      <div class="exp-impact">
+        <span class="impact-badge">↓ 15% cycle time</span>
+        <span class="impact-badge">4 Agile teams</span>
+        <span class="impact-badge">Agile coaching</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Financial Associate</div>
+        <div class="exp-tenure">May 2015 – Feb 2018</div>
+      </div>
+      <p class="exp-company"><i class="ti ti-building"></i>Netcracker Technology · India</p>
+      <ul class="exp-highlights">
+        <li>Managed General Ledger, financial statements, and audit facilitation in a regulated environment.</li>
+        <li>Developed stakeholder management skills through direct communication with customers and auditors.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Skills & tools</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Agile & delivery</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SAFe</span>
+          <span class="skill-tag">Scrum</span>
+          <span class="skill-tag">Kanban</span>
+          <span class="skill-tag">PI Planning</span>
+          <span class="skill-tag">Scrum of Scrums</span>
+          <span class="skill-tag">ART Sync</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Data platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Snowflake</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Miro AI</span>
+          <span class="skill-tag">MS Copilot</span>
+          <span class="skill-tag">MS Project</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">English (fluent)</span>
+          <span class="skill-tag">Hindi (native)</span>
+          <span class="skill-tag">Telugu (native)</span>
+          <span class="skill-tag">French (professional)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Certified ScrumMaster® (CSM®)</div></div>
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Certified Scrum Product Owner (CSPO)</div></div>
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Project Management Professional (PMP)</div></div>
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Professional Scrum with Kanban (PSK)</div></div>
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Team Kanban Practitioner (TKP)</div></div>
+      <div class="cert-item"><div class="cert-icon"><i class="ti ti-certificate"></i></div><div class="cert-name">Agile Marketing Navigator</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Education</div>
+    <div class="edu-wrap">
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">Postgraduate Certificate in Project Management</div>
+          <div class="edu-school">Canadore College</div>
+          <div class="edu-year">May 2022 – Dec 2022</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">PGDM in Finance</div>
+          <div class="edu-school">Badruka College PG Centre</div>
+          <div class="edu-year">2012 – 2014</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">Bachelor of Science in Pharmacy</div>
+          <div class="edu-school">JNTU Kakinada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>Open to new opportunities</h3>
+    <p>Scrum Master · Senior Agile Program Manager · Program Delivery Lead · AI Project Manager<br>Ontario, Canada</p>
+    <a class="cta-btn" href="https://www.linkedin.com/in/chethnapabbu-059570100" target="_blank" rel="noopener">
+      <i class="ti ti-brand-linkedin"></i>Connect on LinkedIn
+    </a>
+  </div>
+
+</main>
+</body>
+</html>
